@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Camouflage Object Detection</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header>
+      <h1>🦎 Camouflage Object Detection</h1>
+      <p>Upload an image to detect hidden camouflaged objects using SINet-V2</p>
+    </header>
+
+    <main>
+      <div class="upload-section">
+        <div class="drop-zone" id="dropZone">
+          <div class="drop-icon">📁</div>
+          <p>Drag & drop an image here</p>
+          <span>or</span>
+          <label class="btn-upload" for="fileInput">Choose Image</label>
+          <input type="file" id="fileInput" accept="image/*" hidden />
+        </div>
+        <div class="preview-box" id="previewBox" style="display:none">
+          <img id="previewImg" alt="Preview" />
+          <button class="btn-detect" id="detectBtn">🔍 Detect</button>
+          <button class="btn-clear" id="clearBtn">✕ Clear</button>
+        </div>
+      </div>
+
+      <div class="results-section" id="resultsSection" style="display:none">
+        <div class="loader" id="loader" style="display:none">
+          <div class="spinner"></div>
+          <p>Analyzing image...</p>
+        </div>
+
+        <div id="resultsContent" style="display:none">
+          <div class="stats-bar">
+            <div class="stat"><span id="statCount">0</span><label>Objects Found</label></div>
+            <div class="stat"><span id="statConf">0%</span><label>Avg Confidence</label></div>
+            <div class="stat"><span id="statTime">0s</span><label>Processing Time</label></div>
+          </div>
+
+          <div class="tabs">
+            <button class="tab active" data-tab="detection">Detection</button>
+            <button class="tab" data-tab="segmentation">Segmentation</button>
+            <button class="tab" data-tab="heatmap">Heatmap</button>
+          </div>
+
+          <div class="tab-content">
+            <div class="tab-panel active" id="tab-detection">
+              <img id="imgDetection" alt="Detection" />
+            </div>
+            <div class="tab-panel" id="tab-segmentation">
+              <img id="imgSegmentation" alt="Segmentation" />
+            </div>
+            <div class="tab-panel" id="tab-heatmap">
+              <img id="imgHeatmap" alt="Heatmap" />
+            </div>
+          </div>
+
+          <div class="detections-list" id="detectionsList"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="/script.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+
+name: Camouflage Object Detection CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  backend-validation:
+    name: Backend Validation
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+
+    steps:
+      # Stage 1: Download source code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Stage 2: Configure Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      # Stage 3: Install dependencies
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      # Stage 4: Validate project structure
+      - name: Check Project Files
+        run: |
+          test -f app.py
+          test -f requirements.txt
+          test -f "Back End/sinetv2_model.py"
+          test -f "Front End/index.html"
+          echo "Project files are present."
+
+      # Stage 5: Check Python syntax
+      - name: Validate Python Syntax
+        run: |
+          python -m compileall -q app.py "Back End"
+          echo "Python syntax validation successful."
+
+      # Stage 6: Check dependencies
+      - name: Check Dependencies
+        run: pip check
